@@ -1,0 +1,32 @@
+src/
+├── App.jsx                          # Route definitions (update)
+├── main.jsx
+├── lib/
+│   └── supabase.js                  # (exists)
+├── services/
+│   ├── products.js                  # CRUD + featured + by-category
+│   ├── categories.js                # List categories
+│   └── storage.js                   # Upload/delete images (extract from Admin)
+├── components/
+│   ├── ProductCard.jsx              # Reusable card (Home + Manage list)
+│   ├── FeaturedProduct.jsx          # Hero featured block
+│   ├── CategoriesSidebar.jsx        # Category filter menu
+│   ├── Navbar.jsx                   # Store + admin nav links
+│   ├── LoadingSpinner.jsx
+│   └── ConfirmDialog.jsx            # Delete confirmation
+├── layouts/
+│   ├── StoreLayout.jsx              # Navbar + sidebar wrapper for storefront
+│   └── AdminLayout.jsx              # Sidebar nav for admin pages
+├── pages/
+│   ├── Home.jsx                     # (refactor — use components + services)
+│   ├── ProductDetail.jsx            # NEW
+│   └── admin/
+│       ├── Dashboard.jsx            # NEW
+│       ├── ManageProducts.jsx       # NEW
+│       ├── AddProduct.jsx           # Refactor from current Admin.jsx
+│       └── EditProduct.jsx          # NEW
+└── styles/
+    ├── App.css                      # (exists — storefront)
+    ├── product-detail.css
+    ├── admin-layout.css
+    └── categories-sidebar.css
