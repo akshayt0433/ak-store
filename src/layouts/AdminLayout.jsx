@@ -1,8 +1,15 @@
-import { NavLink, Outlet } from "react-router-dom";
+import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { logout } from "../services/auth";
 import "../pages/admin.css";
 import "./admin-layout.css";
 
 function AdminLayout() {
+  const navigate = useNavigate();
+
+  async function handleLogout() {
+    await logout();
+    navigate("/login");
+  }
   return (
     <div className="admin-shell">
       <aside className="admin-sidebar">
@@ -21,8 +28,15 @@ function AdminLayout() {
         </nav>
 
         <NavLink to="/" className="admin-sidebar-back">
-          ← Back to store
-        </NavLink>
+  ← Back to store
+</NavLink>
+
+<button
+  className="logout-btn"
+  onClick={handleLogout}
+>
+  Logout
+</button>
       </aside>
 
       <main className="admin-main">

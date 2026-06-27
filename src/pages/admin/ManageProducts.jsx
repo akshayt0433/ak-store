@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import supabase from "../../lib/supabase";
 import ConfirmDialog from "../../components/ConfirmDialog";
 import {
   deleteProduct,
@@ -54,6 +55,22 @@ function ManageProducts() {
       alert(error.message || "Failed to update featured status");
     }
   }
+  async function handleToggleActive(product) {
+  try {
+    const { error } = await supabase
+      .from("products")
+      .update({
+        is_active: !product.is_active,
+      })
+      .eq("ID", product.ID);
+
+    if (error) throw error;
+
+    loadProducts();
+  } catch (error) {
+    alert(error.message || "Failed to update status");
+  }
+}
 
   const filteredProducts = products.filter((product) =>
     product.NAME.toLowerCase().includes(search.toLowerCase())
@@ -134,19 +151,28 @@ function ManageProducts() {
                         Edit
                       </Link>
                       <button
-                        type="button"
-                        className="admin-table-btn featured"
-                        onClick={() => handleToggleFeatured(product)}
-                      >
-                        {product.is_featured ? "Unfeature" : "Feature"}
-                      </button>
-                      <button
-                        type="button"
-                        className="admin-table-btn delete"
-                        onClick={() => setDeleteTarget(product)}
-                      >
-                        Delete
-                      </button>
+  type="button"
+  className="admin-table-btn featured"
+  onClick={() => handleToggleFeatured(product)}
+>
+  {product.is_featured ? "Unfeature" : "Feature"}
+</button>
+
+<button
+  type="button"
+  className="admin-table-btn"
+  onClick={() => handleToggleActive(product)}
+>
+  {product.is_active ? "Deactivate" : "Activate"}
+</button>
+
+<button
+  type="button"
+  className="admin-table-btn delete"
+  onClick={() => setDeleteTarget(product)}
+>
+  Delete
+</button>
                     </div>
                   </td>
                 </tr>

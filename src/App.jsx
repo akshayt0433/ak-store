@@ -10,6 +10,9 @@ import EditProduct from "./pages/admin/EditProduct";
 
 import AdminLayout from "./layouts/AdminLayout";
 
+import Login from "./pages/Login";
+import ProtectedRoute from "./components/ProtectedRoute";
+
 function App() {
   return (
     <Routes>
@@ -21,14 +24,22 @@ function App() {
       <Route
         path="/products/:id"
         element={<ProductDetail />}
+      
       />
+      <Route
+  path="/login"
+  element={<Login />}
+/>
 
       {/* ADMIN */}
-
-      <Route
-        path="/admin"
-        element={<AdminLayout />}
-      >
+<Route
+  path="/admin"
+  element={
+    <ProtectedRoute>
+      <AdminLayout />
+    </ProtectedRoute>
+  }
+>
         <Route index element={<Dashboard />} />
 
         <Route
